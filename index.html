@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sana Özel...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #FFB2D1;
+            --black: #000000;
+            --stem-green: #2d5a27;
+            --leaf-green: #3a7d32;
+            --tulip-red: #ff0000;
+            --tulip-dark: #b30000;
+            --tulip-glow: rgba(255, 0, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(to bottom, var(--pink) 0%, var(--black) 90%);
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* METİN ALANI */
+        .header-text {
+            position: absolute;
+            top: 8%;
+            width: 100%;
+            text-align: center;
+            color: white;
+            z-index: 50;
+            padding: 0 20px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5), 0 0 20px rgba(255,178,209,0.3);
+            opacity: 0;
+            animation: fadeInText 3s ease-out forwards 0.5s;
+        }
+
+        .header-text p {
+            font-size: clamp(1.1rem, 4.5vw, 1.8rem);
+            line-height: 1.5;
+        }
+
+        /* LALE KONTEYNER */
+        .tulip-container {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 70vh;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            max-width: 500px; /* Masaüstünde çok devasa olmasın */
+            overflow: visible;
+        }
+
+        /* ANİMASYONLU PARÇALAR */
+
+        /* 1. Sap (Stem) */
+        .stem {
+            fill: none;
+            stroke: var(--stem-green);
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: growStem 4s ease-out forwards;
+        }
+
+        /* 2. Yeşil Yapraklar (Saptan filizlenir) */
+        .leaf {
+            fill: var(--leaf-green);
+            opacity: 0;
+            transform-box: fill-box;
+            transform: scale(0);
+        }
+
+        .leaf-left {
+            transform-origin: bottom right; /* Sapa yapışık nokta */
+            animation: growLeaf 2.5s ease-out forwards 2s;
+        }
+
+        .leaf-right {
+            transform-origin: bottom left; /* Sapa yapışık nokta */
+            animation: growLeaf 2.5s ease-out forwards 2.5s;
+        }
+
+        /* 3. Lale Başı (Kafa) */
+        .tulip-head {
+            opacity: 0;
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            filter: drop-shadow(0 0 10px var(--tulip-glow));
+            animation: bloom 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 3.8s;
+        }
+
+        .petal-back { fill: var(--tulip-dark); }
+        .petal-main { fill: var(--tulip-red); stroke: rgba(0,0,0,0.1); stroke-width: 0.5; }
+
+        /* KEYFRAMES */
+
+        @keyframes fadeInText {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes growStem {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes growLeaf {
+            0% { opacity: 0; transform: scale(0) rotate(0deg); }
+            100% { opacity: 1; transform: scale(1) rotate(var(--rot)); }
+        }
+
+        @keyframes bloom {
+            0% { opacity: 0; transform: scale(0) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Hafif rüzgar efekti (Tüm çiçek bittikten sonra) */
+        .lale-group {
+            transform-origin: bottom center;
+            animation: windSway 6s ease-in-out infinite alternate 7s;
+        }
+
+        @keyframes windSway {
+            from { transform: rotate(-1.5deg); }
+            to { transform: rotate(1.5deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-text">
+        <p>Kod satırlarında büyüttüm sevgimi,<br>
+           Her pikselinde senin adın gizli.<br>
+           Solmayan bir lale bu ekrandaki,<br>
+           Sadece senin için, kalbim gibi.</p>
+    </div>
+
+    <div class="tulip-container">
+        <svg viewBox="0 0 200 400" preserveAspectRatio="xMidYBottom meet">
+            
+            <g class="lale-group">
+                <path class="stem" d="M100,400 Q105,250 100,120" />
+
+                <path class="leaf leaf-left" style="--rot: -10deg;" d="M100,340 Q60,320 45,250 Q85,270 100,330" />
+                <path class="leaf leaf-right" style="--rot: 10deg;" d="M100,310 Q145,290 160,220 Q120,240 100,300" />
+
+                <g class="tulip-head">
+                    <path class="petal-back" d="M100,120 Q120,50 100,20 Q80,50 100,120" />
+                    <path class="petal-main" d="M100,122 Q65,60 90,30 Q105,70 100,122" />
+                    <path class="petal-main" d="M100,122 Q135,60 110,30 Q95,70 100,122" />
+                    <path class="petal-main" d="M100,125 Q125,70 100,35 Q75,70 100,125" />
+                </g>
+            </g>
+
+        </svg>
+    </div>
+
+</body>
+</html>
+
